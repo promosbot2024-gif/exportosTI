@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expertos en T.I. — Tecnologías de la Información</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep:    #0a2463;
+    --blue-mid:     #1e4db7;
+    --blue-bright:  #2563eb;
+    --blue-light:   #dbeafe;
+    --blue-xlight:  #eff6ff;
+    --accent:       #0ea5e9;
+    --white:        #ffffff;
+    --gray-soft:    #f8fafc;
+    --gray-line:    #e2e8f0;
+    --text-main:    #0f172a;
+    --text-body:    #334155;
+    --text-muted:   #64748b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--blue-deep);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--blue-bright); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--text-muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue-bright); }
+  .nav-cta {
+    background: var(--blue-bright); color: #fff;
+    border: none; border-radius: 8px;
+    padding: .5rem 1.25rem; font-size: .875rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--blue-deep); transform: translateY(-1px); }
+  a.nav-cta { text-decoration: none; display: inline-block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--gray-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gray-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: .35;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .hero-blob-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, #bfdbfe 0%, transparent 70%);
+    top: -120px; right: -80px;
+    animation: floatBlob 8s ease-in-out infinite;
+  }
+  .hero-blob-2 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, #93c5fd 0%, transparent 70%);
+    bottom: 40px; left: -60px;
+    animation: floatBlob 11s ease-in-out infinite reverse;
+  }
+  @keyframes floatBlob {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(20px, 30px) scale(1.06); }
+  }
+
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--blue-xlight); border: 1px solid var(--blue-light);
+    border-radius: 100px; padding: .35rem 1rem;
+    font-size: .8rem; font-weight: 600; color: var(--blue-bright);
+    letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .6s .1s forwards;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-bright);
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%    { opacity:.5; transform:scale(1.6); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800; line-height: 1.04;
+    color: var(--text-main); letter-spacing: -.03em;
+    opacity: 0; animation: fadeUp .7s .25s forwards;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue-mid), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin-top: 1.5rem;
+    font-size: 1.15rem; line-height: 1.7; color: var(--text-body);
+    max-width: 560px;
+    opacity: 0; animation: fadeUp .7s .4s forwards;
+  }
+  .hero-actions {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .55s forwards;
+  }
+  .btn-primary {
+    background: var(--blue-bright); color: #fff;
+    border: none; border-radius: 10px;
+    padding: .85rem 2rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 24px rgba(37,99,235,.25);
+  }
+  .btn-primary:hover { background: var(--blue-deep); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,99,235,.35); }
+  .btn-outline {
+    background: transparent; color: var(--blue-bright);
+    border: 1.5px solid var(--blue-bright); border-radius: 10px;
+    padding: .85rem 2rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { background: var(--blue-xlight); }
+
+  .hero-stats {
+    margin-top: 4rem; display: flex; gap: 3rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .7s forwards;
+  }
+  .stat-item { }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--blue-deep); line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--text-muted); font-weight: 500; margin-top: .25rem; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 90px 6vw; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--blue-bright);
+    margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; color: var(--text-main);
+    letter-spacing: -.02em; line-height: 1.12;
+    max-width: 600px;
+  }
+  .section-desc {
+    margin-top: 1rem; font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.7; max-width: 560px;
+  }
+
+  /* ── SERVICES GRID ── */
+  #servicios { background: var(--gray-soft); }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 18px;
+    padding: 2rem 2rem 2.25rem;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-bright), var(--accent));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(37,99,235,.1);
+    border-color: var(--blue-light);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    background: var(--blue-xlight); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .card-icon svg { width: 26px; height: 26px; stroke: var(--blue-bright); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--text-main); margin-bottom: .75rem;
+  }
+  .card-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+  .card-list li {
+    display: flex; gap: .65rem; align-items: flex-start;
+    font-size: .9rem; color: var(--text-body); line-height: 1.5;
+  }
+  .card-list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--blue-bright);
+    margin-top: .5rem;
+  }
+  .card-list strong { color: var(--text-main); font-weight: 600; }
+
+  /* ── WHY US ── */
+  #nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+  }
+  .why-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 380px;
+  }
+  .why-hexgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
+    gap: 12px;
+  }
+  .hex {
+    width: 90px; height: 90px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: .65rem; font-weight: 700; text-align: center; line-height: 1.3;
+    color: #fff; padding: .4rem;
+    transition: transform .3s;
+  }
+  .hex:hover { transform: scale(1.08); }
+  .hex svg { width: 22px; height: 22px; margin-bottom: 4px; stroke: #fff; }
+  .hex-1 { background: var(--blue-deep); }
+  .hex-2 { background: var(--blue-mid); }
+  .hex-3 { background: var(--blue-bright); }
+  .hex-4 { background: var(--accent); }
+  .hex-5 { background: var(--blue-mid); }
+  .hex-6 { background: var(--blue-deep); }
+  .hex-empty {
+    background: var(--blue-xlight);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    width: 90px; height: 90px;
+  }
+
+  .why-content .section-title { max-width: 100%; }
+  .why-pillars { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .pillar {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--gray-line);
+    transition: background .2s, border-color .2s;
+  }
+  .pillar:hover { background: var(--blue-xlight); border-color: var(--blue-light); }
+  .pillar-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--blue-bright); border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pillar-icon svg { width: 18px; height: 18px; stroke: #fff; }
+  .pillar-title { font-weight: 700; font-size: .9rem; color: var(--text-main); }
+  .pillar-desc { font-size: .85rem; color: var(--text-muted); margin-top: .15rem; line-height: 1.5; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+    padding: 72px 6vw;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(255,255,255,.06) 0%, transparent 50%);
+  }
+  .cta-band h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800; color: #fff; letter-spacing: -.02em;
+    position: relative;
+  }
+  .cta-band p {
+    margin-top: 1rem; font-size: 1.1rem; color: rgba(255,255,255,.75);
+    max-width: 480px; margin-inline: auto; line-height: 1.6;
+    position: relative;
+  }
+  .cta-band .btn-white {
+    display: inline-block; margin-top: 2rem;
+    background: #fff; color: var(--blue-deep);
+    border: none; border-radius: 10px;
+    padding: .9rem 2.5rem; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+  }
+  .cta-band .btn-white:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-main);
+    color: rgba(255,255,255,.55);
+    padding: 2.5rem 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: .85rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: #fff;
+  }
+  .footer-logo span { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    #nosotros { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 540px) {
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  /* ── WHATSAPP WIDGET ── */
+  .wa-widget {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .wa-bubble {
+    background: #fff;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    padding: 1rem 1.25rem;
+    max-width: 240px; width: max-content;
+    font-size: .875rem; color: var(--text-body); line-height: 1.5;
+    position: relative;
+    animation: bubblePop .35s cubic-bezier(.34,1.56,.64,1) both;
+    transform-origin: bottom right;
+  }
+  .wa-bubble strong { display: block; color: var(--text-main); font-size: .9rem; margin-bottom: .2rem; }
+  .wa-bubble .wa-close {
+    position: absolute; top: 6px; right: 8px;
+    background: none; border: none; cursor: pointer;
+    font-size: 1rem; color: var(--text-muted); line-height: 1;
+    padding: 2px 4px;
+  }
+  @keyframes bubblePop {
+    from { opacity:0; transform:scale(.7) translateY(10px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+  }
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,.45);
+    cursor: pointer; border: none;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,.6); }
+  .wa-btn svg { width: 32px; height: 32px; fill: #fff; }
+  .wa-dot {
+    position: absolute; top: 2px; right: 2px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #ff3b30; border: 2px solid #fff;
+    animation: pulse 2s ease infinite;
+  }
+  .wa-hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Expertos en <span>T.I.</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="mailto:hugosolis2012@gmail.com?subject=Consulta%20%E2%80%94%20Expertos%20en%20T.I." class="nav-cta">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tecnologías de la Información</div>
+    <h1>Soluciones <em>T.I.</em><br>a tu medida</h1>
+    <p>Somos un gran equipo de profesionales en distintas áreas de las Tecnologías de la Información. Ponemos a disposición de nuestros clientes nuestra amplia experiencia en distintas disciplinas.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+      <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contáctanos</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Áreas de especialidad</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Soluciones personalizadas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Compromiso con el cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="services-header reveal">
+    <div class="section-label">Lo que hacemos</div>
+    <h2 class="section-title">Nuestros servicios</h2>
+    <p class="section-desc">Cubrimos cada eslabón del ecosistema tecnológico de tu empresa con soluciones ágiles, seguras y completamente personalizadas.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Desarrollo -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </div>
+      <div class="card-title">Desarrollo</div>
+      <ul class="card-list">
+        <li><span><strong>Web:</strong> Desde páginas estáticas hasta aplicaciones web con acceso a bases de datos, 100% personalizadas.</span></li>
+        <li><span><strong>Apps:</strong> Aplicaciones móviles acorde a las necesidades de cada cliente.</span></li>
+        <li><span><strong>Escritorio:</strong> Aplicaciones de escritorio a la medida.</span></li>
+        <li><span><strong>Análisis e implementación de I.A.:</strong> Definimos e implementamos procesos de Inteligencia Artificial para tu empresa.</span></li>
+        <li><span><strong>Chats-Bots:</strong> Desarrollamos chats bots personalizados para nuestros clientes, ya sea con o sin uso de Inteligencia Artificial.</span></li>
+      </ul>
+    </div>
+
+    <!-- Capacitación -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="card-title">Capacitación</div>
+      <ul class="card-list">
+        <li><span><strong>T.I.:</strong> Amplio abanico de cursos personalizados: Desarrollo, Seguridad, Gobierno de Datos y más.</span></li>
+        <li><span><strong>Usuario final:</strong> Cursos diseñados bajo demanda para satisfacer las necesidades específicas de capacitación del usuario final.</span></li>
+      </ul>
+    </div>
+
+    <!-- Supervisión / Auditoría -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+      </div>
+      <div class="card-title">Supervisión / Auditoría</div>
+      <ul class="card-list">
+        <li><span><strong>Gobierno de Datos:</strong> Definición de procesos, políticas y procedimientos para el gobierno de datos.</span></li>
+        <li><span><strong>Procesos de Desarrollo:</strong> Implementación de procesos eficientes para garantizar la calidad y correcta implementación de sistemas.</span></li>
+        <li><span><strong>Administración informática:</strong> Mejoras en los procesos administrativos del área de Sistemas.</span></li>
+      </ul>
+    </div>
+
+    <!-- Redes e Infraestructura -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/>
+          <rect x="9" y="16" width="6" height="6" rx="1"/>
+          <path d="M5 8v4h14V8M12 12v4"/>
+        </svg>
+      </div>
+      <div class="card-title">Redes e Infraestructura</div>
+      <ul class="card-list">
+        <li><span><strong>LAN:</strong> Análisis de desempeño e implementación de mejoras en redes de área local.</span></li>
+        <li><span><strong>WAN:</strong> Análisis de desempeño, seguridad y gestión de VPNs.</span></li>
+        <li><span><strong>CCTV:</strong> Revisión y mantenimiento a sistemas de circuito cerrado de televisión.</span></li>
+        <li><span><strong>VoIP:</strong> Implementación de servicios de telefonía por internet.</span></li>
+        <li><span><strong>Cloud Computing:</strong> Análisis e implementación de servicios en la nube.</span></li>
+      </ul>
+    </div>
+
+    <!-- Seguridad -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="card-title">Seguridad</div>
+      <ul class="card-list">
+        <li><span>Amplia experiencia en <strong>seguridad física</strong> de la infraestructura tecnológica.</span></li>
+        <li><span>Especialistas en <strong>seguridad de la información</strong>: protección de datos, accesos y continuidad operativa.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="nosotros">
+  <div class="why-visual reveal">
+    <div class="why-hexgrid">
+      <div class="hex hex-1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Dev</div>
+      <div class="hex hex-2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Training</div>
+      <div class="hex hex-3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Seguridad</div>
+      <div class="hex-empty"></div>
+      <div class="hex hex-4"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="6" rx="1"/><path d="M5 8v4h14V8M12 12v4"/></svg>Redes</div>
+      <div class="hex-empty"></div>
+      <div class="hex hex-5"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Auditoría</div>
+      <div class="hex hex-6"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>I.A.</div>
+      <div class="hex-empty"></div>
+    </div>
+  </div>
+
+  <div class="why-content reveal">
+    <div class="section-label">¿Por qué elegirnos?</div>
+    <h2 class="section-title">Experiencia real en cada disciplina</h2>
+    <p class="section-desc">Nuestro equipo multidisciplinario garantiza soluciones integrales sin intermediarios.</p>
+    <div class="why-pillars">
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="#fff"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div>
+          <div class="pillar-title">Equipo especializado</div>
+          <div class="pillar-desc">Profesionales certificados en cada área de las T.I.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="#fff"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div>
+          <div class="pillar-title">100% personalizado</div>
+          <div class="pillar-desc">Cada solución se diseña exclusivamente para tu empresa y sus necesidades.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="#fff"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div>
+          <div class="pillar-title">Enfoque en resultados</div>
+          <div class="pillar-desc">Medimos el éxito en función de la mejora real de tu operación.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band" id="contacto">
+  <h2>¿Listo para transformar tu área de T.I.?</h2>
+  <p>Cuéntanos tu reto. Nuestro equipo analizará tu caso y te propondrá la mejor solución.</p>
+  <a href="mailto:hugosolis2012@gmail.com?subject=Consulta%20%E2%80%94%20Expertos%20en%20T.I." class="btn-white">Contactar</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Expertos en <span>I.I.</span></div>
+  <div>© 2025 Expertos en I.I. — Todos los derechos reservados</div>
+</footer>
+
+<!-- WHATSAPP WIDGET -->
+<div class="wa-widget" id="waWidget">
+  <div class="wa-bubble" id="waBubble">
+    <button class="wa-close" onclick="document.getElementById('waBubble').classList.add('wa-hidden')" title="Cerrar">✕</button>
+    <strong>¡Hola! 👋</strong>
+    ¿Tienes alguna pregunta? Escríbenos por WhatsApp, estamos listos para ayudarte.
+  </div>
+  <a href="https://wa.me/526141318640?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios%20de%20T.I." target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+    <button class="wa-btn">
+      <div class="wa-dot"></div>
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.655 4.83 1.8 6.858L2 30l7.347-1.775A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.43 11.43 0 01-5.826-1.594l-.418-.248-4.36 1.053 1.08-4.253-.273-.437A11.458 11.458 0 014.5 16C4.5 9.648 9.648 4.5 16 4.5S27.5 9.648 27.5 16 22.352 27.5 16 27.5zm6.29-8.618c-.345-.172-2.04-1.006-2.356-1.12-.316-.115-.546-.172-.776.172s-.89 1.12-1.09 1.35c-.2.23-.4.258-.745.086-.345-.172-1.456-.537-2.773-1.712-1.025-.914-1.716-2.042-1.917-2.387-.2-.345-.021-.531.15-.703.155-.154.345-.4.517-.6.172-.2.23-.344.345-.574.115-.23.057-.43-.029-.603-.086-.172-.776-1.87-1.063-2.562-.28-.672-.563-.58-.776-.59l-.661-.011c-.23 0-.603.086-.919.43s-1.206 1.178-1.206 2.873 1.235 3.332 1.407 3.562c.172.23 2.43 3.71 5.888 5.203.823.355 1.465.567 1.965.726.826.263 1.578.226 2.172.137.662-.099 2.04-.834 2.328-1.638.287-.804.287-1.493.2-1.638-.086-.143-.316-.23-.66-.4z"/>
+      </svg>
+    </button>
+  </a>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger cards
+  document.querySelectorAll('.service-card.reveal').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  // Auto-hide WhatsApp bubble after 6 seconds
+  setTimeout(() => {
+    const bubble = document.getElementById('waBubble');
+    if (bubble) bubble.classList.add('wa-hidden');
+  }, 6000);
+</script>
+</body>
+</html>
